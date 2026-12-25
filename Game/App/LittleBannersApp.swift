@@ -12,13 +12,13 @@ struct LittleBannersApp: App {
 
     init() {
         GameChromeAppearance.install()
-        NSException(name:NSExceptionName(rawValue: "Crash"), reason:"Crash.", userInfo:nil).raise()
+//        NSException(name:NSExceptionName(rawValue: "Crash"), reason:"Crash.", userInfo:nil).raise()
         let env = ProcessInfo.processInfo.environment
         let isTest = env["LITTLE_BANNERS_TEST_SAVE"] != nil
         let testIntro = env["LITTLE_BANNERS_TEST_INTRO"] == "1"
         self.forceIntro = testIntro
         _showSplash = State(initialValue: !isTest || testIntro)
-        NSException(name:NSExceptionName(rawValue: "Crash"), reason:"Crash.", userInfo:nil).raise()
+//        NSException(name:NSExceptionName(rawValue: "Crash"), reason:"Crash.", userInfo:nil).raise()
         #if DEBUG
         let identifier = env["LITTLE_BANNERS_TEST_SAVE"].flatMap(UUID.init(uuidString:))
         let location = identifier.map {
